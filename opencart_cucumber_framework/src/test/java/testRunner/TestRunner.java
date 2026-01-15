@@ -1,69 +1,27 @@
 package testRunner;
 
-import io.cucumber.junit.Cucumber;
-import io.cucumber.junit.CucumberOptions;
-import org.junit.runner.RunWith;
-//
-//@RunWith(Cucumber.class)
-//@CucumberOptions
-//        (
-//                //features= {".//Features/"},
-//                features= {".//Features/Login.feature"},
-//                //features= {".//Features/LoginDDT.feature"},
-//                //features= {".//Features/LoginDDTExcel.feature"},
-//                //features= {".//Features/Login.feature",".//Features/AccountRegistration.feature"},
-//                //features="@target/rerun.txt",   // Runs only failures
-//                glue="stepDefinitions",
-//                plugin= {"pretty",
-//                        "html:reports/myreport.html",
-//                        "json:reports/myreport.json",
-//                        "rerun:target/rerun.txt",    //Mandatory to capture failures
-//                },
-//                dryRun=false,
-//                monochrome=true,
-//                tags = "@new"
-////                tags = "@sanity"	//Scenarios tagged with @sanity,
-//                //tags = "@sanity and @regression"	//Scenarios tagged with both @sanity and @regression
-//                //tags = "@sanity or @regression"	 //Scenarios tagged with either @sanity or @regression
-//                //tags = "@sanity and not @regression", //Scenarios tagged with @sanity but not tagged with @regression
-// 
-//        )
-//
-//public class TestRunner {
-//
-//}
-//
+import io.cucumber.testng.AbstractTestNGCucumberTests;
+import io.cucumber.testng.CucumberOptions;
+import org.testng.annotations.DataProvider;
 
-@RunWith(Cucumber.class)
-@CucumberOptions
-(
-		         features = {".//Features/Login.feature"},
-				//features= {".//Features/LoginDDT.feature"},
-//              //features= {".//Features/LoginDDTExcel.feature"},
-//              //features= {".//Features/Login.feature",".//Features/AccountRegistration.feature"},
-//              //features="@target/rerun.txt",   // Runs only failures
-		          glue = "stepDefinitions",
-		          dryRun = false,
-		          monochrome= true,
-		          tags = "@fresh",
+@CucumberOptions(
+        features = {".//Features/Login.feature"},
+        glue = "stepDefinitions",
+        dryRun = false,
+        monochrome = true,
+        tags = "@fresh",
+        plugin = {
+                "pretty",
+                "html:reports/myreport.html",
+                "json:reports/myreport.json",
+                "rerun:target/rerun.txt"
+        }
+)
+public class TestRunner extends AbstractTestNGCucumberTests {
 
-//		          tags = "@regression",
-		        		  plugin= {"pretty",
-		                        "html:reports/myreport.html",
-		                        "json:reports/myreport.json",
-		                        "rerun:target/rerun.txt",    //Mandatory to capture failures
-		                }
-		          
-		          
-		          
-		          
-		
-		)
-
-public class TestRunner{
-
-	
+    @Override
+    @DataProvider(parallel = true)
+    public Object[][] scenarios() {
+        return super.scenarios();
+    }
 }
-
-
-

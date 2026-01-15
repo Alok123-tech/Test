@@ -16,6 +16,15 @@ Feature: Login with Valid Credentials
     |cost|
     |₹54,999|
 
+  @Drag1
+    Scenario: Successful Login with Valid Credentials
+        Given User Launch browser
+        And opens URL "https://jqueryui.com/droppable/"
+        #When user finds the "<iphone>"
+
+
+
+
   @fresh
     Scenario: User Login to Google
         Given User Launch browser
