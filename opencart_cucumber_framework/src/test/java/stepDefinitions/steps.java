@@ -55,6 +55,7 @@ import ru.yandex.qatools.ashot.Screenshot;
 import ru.yandex.qatools.ashot.shooting.ShootingStrategies;
 import utilities.DataReader;
 
+
 public class steps {
 	
      WebDriver driver;
@@ -65,7 +66,7 @@ public class steps {
      public CheckoutPage checkoutPage;
    
      List<HashMap<String, String>> datamap; //Data driven
-
+    String projectPath = System.getProperty("user.dir");
      public Logger logger; //for logging
      public ResourceBundle rb; // for reading properties file
      public String br; //to store browser name
@@ -79,24 +80,31 @@ public class steps {
     public void setup() throws IOException    //Junit hook - executes once before starting
     {
         //for logging
+
+
       logger= LogManager.getLogger(this.getClass());
         //Reading config.properties (for browser)
+
+        String projectPath = System.getProperty("user.dir");
+
+        String filePath = projectPath + "/resources/config.properties";
+//
 //      File src = new File("D:\\opencart_cucumber_framework (1)\\opencart_cucumber_framework\\resources");
-//      FileInputStream fis = new FileInputStream(src);
-//      Properties prop = new Properties();
-//      prop.load(fis);
-//      String s123 = prop.getProperty("browser");
+      FileInputStream fis = new FileInputStream(filePath);
+      Properties prop = new Properties();
+      prop.load(fis);
+      String br = prop.getProperty("browser");
 //        rb=ResourceBundle.getBundle("config");
 //        br=rb.getString("browser");
   
         macc=new MyAccountPage(driver);
         checkoutPage = new CheckoutPage(driver);
-        
-        InputStream input = getClass().getClassLoader().getResourceAsStream("config.properties");
-        Properties prop1 = new Properties();
-        prop1.load(input);
-        br = prop1.getProperty("browser");
-        System.out.println("hipovqeqeqeqeqeqeqeqeqeqeqe         " + br);
+//
+//        InputStream input = getClass().getClassLoader().getResourceAsStream("config.properties");
+//        Properties prop1 = new Properties();
+//        prop1.load(input);
+//        br = prop1.getProperty("browser");
+//        System.out.println("hipovqeqeqeqeqeqeqeqeqeqeqe         " + br);
        
 
     }
@@ -203,10 +211,11 @@ public class steps {
     public void user_launch_browser() {
         if(br.equals("chrome"))
         {
-          System.setProperty("webdriver.chrome.driver","\\D:\\opencart_cucumber_framework (1)\\opencart_cucumber_framework\\Drivers\\chromedriver.exe");
+            System.setProperty("webdriver.chrome.driver",
+                    projectPath + "/drivers/chromedriver.exe");
           WebDriverManager.chromedriver().setup();
           driver=new ChromeDriver();
-       
+
         }
         else if (br.equals("firefox")) {
             driver = new FirefoxDriver();
